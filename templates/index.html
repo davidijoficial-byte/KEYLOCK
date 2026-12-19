@@ -55,8 +55,32 @@
       </div>
       <div class="vault-toolbar">
         <input id="search" type="search" placeholder="Buscar en tu bóveda…">
-        <button id="add-button" class="primary-button compact">+ Añadir</button>
+        <div class="toolbar-actions">
+          <button id="open-generator" class="ghost-button compact" type="button">⚙ Generador</button>
+          <button id="add-button" class="primary-button compact">+ Añadir</button>
+        </div>
       </div>
+      <section id="standalone-generator" class="standalone-generator hidden" aria-label="Generador de contraseñas">
+        <div class="standalone-generator-heading">
+          <div><div class="eyebrow">HERRAMIENTA DE SEGURIDAD</div><h3>Generador de contraseñas</h3></div>
+          <button id="close-generator" class="close-button" type="button" aria-label="Cerrar generador">×</button>
+        </div>
+        <p class="generator-description">Crea una contraseña aleatoria directamente en tu dispositivo. No se envía al servidor hasta que decidas guardarla.</p>
+        <div class="standalone-password-row">
+          <input id="standalone-password" type="text" readonly spellcheck="false" autocomplete="off" placeholder="Pulsa Generar contraseña">
+          <button id="copy-standalone-password" class="ghost-button" type="button">Copiar</button>
+        </div>
+        <div class="length-control"><label for="standalone-length">Longitud</label><output id="standalone-length-value">32 caracteres</output></div>
+        <input id="standalone-length" type="range" min="16" max="64" value="32" step="1">
+        <div class="generator-options">
+          <label><input id="standalone-uppercase" type="checkbox" checked> Mayúsculas</label>
+          <label><input id="standalone-lowercase" type="checkbox" checked> Minúsculas</label>
+          <label><input id="standalone-numbers" type="checkbox" checked> Números</label>
+          <label><input id="standalone-symbols" type="checkbox" checked> Símbolos</label>
+          <label class="wide-option"><input id="standalone-ambiguous" type="checkbox" checked> Evitar caracteres confusos (O, 0, I, l)</label>
+        </div>
+        <div class="generator-footer"><span id="standalone-strength">32 caracteres · Muy robusta</span><button id="standalone-regenerate" class="ghost-button" type="button">↻ Generar contraseña</button></div>
+      </section>
       <div class="stats"><span><b id="entry-count">0</b> elementos guardados</span><span class="encrypted-tag">● Cifrado</span></div>
       <div id="entries" class="entries"></div>
       <div id="empty-state" class="empty-state"><div class="empty-symbol">⌑</div><h3>Tu bóveda está vacía</h3><p>Añade tu primera contraseña para empezar.</p><button class="text-button" id="empty-add">+ Añadir elemento</button></div>
