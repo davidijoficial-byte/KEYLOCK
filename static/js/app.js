@@ -138,56 +138,105 @@ function secureIndex(max) {
   return value % max;
 }
 
-function generateSecurePassword() {
-  const length = Number($("password-length").value);
+function generateSecurePassword(target = "modal") {
+  const standalone = target === "standalone";
+  const ids = standalone ? {
+    length: "standalone-length",
+    uppercase: "standalone-uppercase",
+    lowercase: "standalone-lowercase",
+    numbers: "standalone-numbers",
+    symbols: "standalone-symbols",
+    ambiguous: "standalone-ambiguous",
+    output: "standalone-password",
+    strength: "standalone-strength"
+  } : {
+    length: "password-length",
+    uppercase: "use-uppercase",
+    lowercase: "use-lowercase",
+    numbers: "use-numbers",
+    symbols: "use-symbols",
+    ambiguous: "avoid-ambiguous",
+    output: "entry-password",
+    strength: "password-strength"
+  };
+
+  const length = Number($(ids.length).value);
   const selectedSets = [];
-  if ($("use-uppercase").checked) selectedSets.push(PASSWORD_SETS.uppercase);
-  if ($("use-lowercase").checked) selectedSets.push(PASSWORD_SETS.lowercase);
-  if ($("use-numbers").checked) selectedSets.push(PASSWORD_SETS.numbers);
-  if ($("use-symbols").checked) selectedSets.push(PASSWORD_SETS.symbols);
+  if ($(ids.uppercase).checked) selectedSets.push(PASSWORD_SETS.uppercase);
+  if ($(ids.lowercase).checked) selectedSets.push(PASSWORD_SETS.lowercase);
+  if ($(ids.numbers).checked) selectedSets.push(PASSWORD_SETS.numbers);
+  if ($(ids.symbols).checked) selectedSets.push(PASSWORD_SETS.symbols);
 
   if (!selectedSets.length) {
-    $("password-strength").textContent = "Selecciona al menos un tipo de carácter";
+    $(ids.strength).textContent = "Selecciona al menos un tipo de carácter";
     return;
   }
 
   const ambiguous = "O0Il1";
   const sets = selectedSets.map(set =>
-    $("avoid-ambiguous").checked
+    $(ids.ambiguous).checked
       ? [...set].filter(char => !ambiguous.includes(char)).join("")
       : set
   ).filter(Boolean);
 
-  if (!sets.length) return;
+  if (!sets.length) {
+    $(ids.strength).textContent = "No hay caracteres disponibles";
+    return;
+  }
 
   const allChars = sets.join("");
   const password = [];
 
-  // Ensure at least one character from every selected character group.
+  // Include at least one character from each selected group.
   for (const set of sets) password.push(set[secureIndex(set.length)]);
   while (password.length < length) {
     password.push(allChars[secureIndex(allChars.length)]);
   }
 
-  // Securely shuffle the required characters into random positions.
+  // Fisher-Yates shuffle using the browser's cryptographic random source.
   for (let i = password.length - 1; i > 0; i--) {
     const j = secureIndex(i + 1);
     [password[i], password[j]] = [password[j], password[i]];
   }
 
-  $("entry-password").value = password.join("");
-  $("entry-password").type = "text";
-  $("password-strength").textContent = length >= 32
-    ? length + " caracteres · Muy robusta"
-    : length >= 24
-      ? length + " caracteres · Robusta"
-      : length + " caracteres · Buena";
+  $(ids.output).value = password.join("");
+  if (!standalone) $(ids.output).type = "text";
+
+  const entropy = Math.floor(length * Math.log2(allChars.length));
+  $(ids.strength).textContent = length + " caracteres · " + entropy + " bits aprox. de entropía";
 }
 
 $("generate-password").addEventListener("click", generateSecurePassword);
 $("regenerate-password").addEventListener("click", generateSecurePassword);
 $("password-length").addEventListener("input", () => {
   $("password-length-value").textContent = $("password-length").value + " caracteres";
+});
+$("open-generator").addEventListener("click", () => {
+  $("standalone-generator").classList.remove("hidden");
+  $("standalone-generator").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (!$("standalone-password").value) generateSecurePassword("standalone");
+});
+$("close-generator").addEventListener("click", () => {
+  $("standalone-generator").classList.add("hidden");
+});
+$("standalone-length").addEventListener("input", () => {
+  $("standalone-length-value").textContent = $("standalone-length").value + " caracteres";
+});
+$("standalone-regenerate").addEventListener("click", () => generateSecurePassword("standalone"));
+$("copy-standalone-password").addEventListener("click", async () => {
+  const value = $("standalone-password").value;
+  if (!value) {
+    generateSecurePassword("standalone");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(value);
+    $("copy-standalone-password").textContent = "Copiada ✓";
+    setTimeout(() => $("copy-standalone-password").textContent = "Copiar", 1400);
+  } catch {
+    $("standalone-password").select();
+    $("standalone-strength").textContent = "No se pudo copiar automáticamente. Mantén pulsado para copiar.";
+  }
 });
 
 $("entry-form").addEventListener("submit", async event => {
@@ -205,7 +254,7 @@ $("entry-form").addEventListener("submit", async event => {
 $("lock-button").addEventListener("click", lockVault);
 function lockVault() {
   vaultKey = null; vaultItems = []; vaultSalt = null; activeProfile = null;
-  $("search").value = ""; showView("home");
+  $("search").value = ""; $("standalone-password").value = ""; $("standalone-generator").classList.add("hidden"); showView("home");
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden && vaultKey) lockVault(); });
 showView("home");
