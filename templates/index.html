@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1c">
+  <title>KEYLOCK — Tu bóveda privada</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">K</span><span>KEYLOCK</span></a>
+      <span class="secure-label"><span class="pulse"></span> Cifrado en tu dispositivo</span>
+    </header>
+
+    <section id="home" class="view">
+      <div class="hero">
+        <div class="eyebrow">TU ESPACIO PRIVADO</div>
+        <h1>Tus claves.<br><span>Solo tuyas.</span></h1>
+        <p>Un lugar privado para guardar tus contraseñas, notas y datos importantes.</p>
+      </div>
+      <div class="profile-grid">
+        <button class="profile-card" data-profile="david">
+          <span class="avatar">D</span><span class="profile-name">David</span>
+          <span class="profile-action">Abrir bóveda <b>↗</b></span>
+        </button>
+        <button class="profile-card" data-profile="jorge">
+          <span class="avatar avatar-alt">J</span><span class="profile-name">Jorge</span>
+          <span class="profile-action">Abrir bóveda <b>↗</b></span>
+        </button>
+      </div>
+      <p class="privacy-note"><span>◆</span> Las bóvedas están separadas. El servidor guarda únicamente datos cifrados.</p>
+    </section>
+
+    <section id="unlock" class="view hidden">
+      <button class="back-button" id="back-home">← Volver</button>
+      <div class="lock-icon">⌑</div>
+      <div class="eyebrow" id="unlock-eyebrow">BÓVEDA PRIVADA</div>
+      <h2 id="unlock-title">Hola, David</h2>
+      <p id="unlock-description">Introduce tu frase maestra para desbloquear tu bóveda.</p>
+      <form id="unlock-form" class="panel">
+        <label for="master-password">Frase maestra</label>
+        <input id="master-password" type="password" minlength="12" autocomplete="current-password" placeholder="Mínimo 12 caracteres" required>
+        <button class="primary-button" id="unlock-submit" type="submit">Desbloquear bóveda <span>→</span></button>
+        <p id="unlock-error" class="error"></p>
+      </form>
+      <p class="small-note">¿Es tu primera vez? Al continuar podrás crear tu bóveda.</p>
+    </section>
+
+    <section id="vault" class="view hidden">
+      <div class="vault-heading">
+        <div><div class="eyebrow">ESPACIO PERSONAL</div><h2 id="vault-title">Mi bóveda</h2></div>
+        <button id="lock-button" class="ghost-button">Bloquear ↗</button>
+      </div>
+      <div class="vault-toolbar">
+        <input id="search" type="search" placeholder="Buscar en tu bóveda…">
+        <button id="add-button" class="primary-button compact">+ Añadir</button>
+      </div>
+      <div class="stats"><span><b id="entry-count">0</b> elementos guardados</span><span class="encrypted-tag">● Cifrado</span></div>
+      <div id="entries" class="entries"></div>
+      <div id="empty-state" class="empty-state"><div class="empty-symbol">⌑</div><h3>Tu bóveda está vacía</h3><p>Añade tu primera contraseña para empezar.</p><button class="text-button" id="empty-add">+ Añadir elemento</button></div>
+    </section>
+
+    <div id="entry-modal" class="modal hidden">
+      <form id="entry-form" class="modal-card">
+        <div class="modal-head"><div><div class="eyebrow">NUEVO ELEMENTO</div><h2>Guardar acceso</h2></div><button type="button" class="close-button" id="close-modal">×</button></div>
+        <label for="entry-title">Nombre</label><input id="entry-title" required maxlength="80" placeholder="Ej. Correo personal">
+        <label for="entry-username">Usuario o correo</label><input id="entry-username" maxlength="160" placeholder="usuario@ejemplo.com">
+        <label for="entry-password">Contraseña</label><div class="password-row"><input id="entry-password" type="password" required maxlength="500"><button type="button" id="generate-password" class="ghost-button">Generar</button></div>
+        <label for="entry-url">Página web</label><input id="entry-url" type="url" maxlength="500" placeholder="https://…">
+        <label for="entry-notes">Notas</label><textarea id="entry-notes" rows="3" maxlength="2000" placeholder="Información adicional…"></textarea>
+        <button class="primary-button" type="submit">Guardar cifrado <span>→</span></button>
+      </form>
+    </div>
+    <footer>KEYLOCK <span>•</span> Privacidad por diseño</footer>
+  </main>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
