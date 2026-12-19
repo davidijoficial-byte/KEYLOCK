@@ -103,3 +103,31 @@ footer span{color:#c4c9cf}
 .generator-footer span{font-size:10px;color:#b9c1ba}
 .generator-footer button{padding:8px 10px}
 @media(max-width:380px){.generator-options{grid-template-columns:1fr}.generator-options .wide-option{grid-column:auto}.generator-title span{font-size:7px}}
+
+
+/* Independent password generator inside the unlocked vault */
+.toolbar-actions{display:flex;gap:8px;align-items:center}
+.standalone-generator{margin:16px 0;padding:19px;background:linear-gradient(145deg,#171a1e,#101215);border:1px solid #3a4048;border-radius:14px}
+.standalone-generator-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.standalone-generator-heading .eyebrow{margin-bottom:7px}
+.standalone-generator-heading h3{margin:0;font-size:19px;letter-spacing:-.4px}
+.standalone-generator-heading .close-button{font-size:20px;line-height:1}
+.generator-description{font-size:11px;line-height:1.6;color:var(--muted);margin:12px 0}
+.standalone-password-row{display:flex;gap:8px;align-items:center}
+.standalone-password-row input{min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;letter-spacing:.3px}
+.standalone-password-row button{white-space:nowrap}
+.standalone-generator>.length-control{margin-top:17px}
+.standalone-generator>input[type="range"]{padding:0;accent-color:#c5c9ce;cursor:pointer}
+.standalone-generator .generator-options{margin-top:15px}
+.standalone-generator .generator-footer{margin-top:16px}
+@media(max-width:480px){
+  .vault-toolbar{align-items:stretch}
+  .toolbar-actions{gap:6px}
+  .toolbar-actions button{padding:10px 9px;font-size:11px}
+  .standalone-generator{padding:15px}
+}
+@media(max-width:360px){
+  .vault-toolbar{flex-wrap:wrap}
+  .vault-toolbar>input{flex-basis:100%}
+  .toolbar-actions{width:100%;justify-content:flex-end}
+}
