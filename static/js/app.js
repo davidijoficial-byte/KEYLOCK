@@ -118,12 +118,78 @@ $("add-button").addEventListener("click", showModal);
 $("empty-add").addEventListener("click", showModal);
 $("close-modal").addEventListener("click", hideModal);
 $("entry-modal").addEventListener("click", event => { if (event.target === $("entry-modal")) hideModal(); });
-$("generate-password").addEventListener("click", () => {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_";
-  const values = crypto.getRandomValues(new Uint32Array(24));
-  $("entry-password").value = Array.from(values, value => chars[value % chars.length]).join("");
+const PASSWORD_SETS = {
+  uppercase: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  lowercase: "abcdefghijklmnopqrstuvwxyz",
+  numbers: "0123456789",
+  symbols: "!@#$%^&*()-_=+[]{};:,.?/|~"
+};
+
+function secureIndex(max) {
+  // Rejection sampling avoids modulo bias when selecting characters.
+  const range = 0x100000000;
+  const limit = Math.floor(range / max) * max;
+  const values = new Uint32Array(1);
+  let value;
+  do {
+    crypto.getRandomValues(values);
+    value = values[0];
+  } while (value >= limit);
+  return value % max;
+}
+
+function generateSecurePassword() {
+  const length = Number($("password-length").value);
+  const selectedSets = [];
+  if ($("use-uppercase").checked) selectedSets.push(PASSWORD_SETS.uppercase);
+  if ($("use-lowercase").checked) selectedSets.push(PASSWORD_SETS.lowercase);
+  if ($("use-numbers").checked) selectedSets.push(PASSWORD_SETS.numbers);
+  if ($("use-symbols").checked) selectedSets.push(PASSWORD_SETS.symbols);
+
+  if (!selectedSets.length) {
+    $("password-strength").textContent = "Selecciona al menos un tipo de carácter";
+    return;
+  }
+
+  const ambiguous = "O0Il1";
+  const sets = selectedSets.map(set =>
+    $("avoid-ambiguous").checked
+      ? [...set].filter(char => !ambiguous.includes(char)).join("")
+      : set
+  ).filter(Boolean);
+
+  if (!sets.length) return;
+
+  const allChars = sets.join("");
+  const password = [];
+
+  // Ensure at least one character from every selected character group.
+  for (const set of sets) password.push(set[secureIndex(set.length)]);
+  while (password.length < length) {
+    password.push(allChars[secureIndex(allChars.length)]);
+  }
+
+  // Securely shuffle the required characters into random positions.
+  for (let i = password.length - 1; i > 0; i--) {
+    const j = secureIndex(i + 1);
+    [password[i], password[j]] = [password[j], password[i]];
+  }
+
+  $("entry-password").value = password.join("");
   $("entry-password").type = "text";
+  $("password-strength").textContent = length >= 32
+    ? length + " caracteres · Muy robusta"
+    : length >= 24
+      ? length + " caracteres · Robusta"
+      : length + " caracteres · Buena";
+}
+
+$("generate-password").addEventListener("click", generateSecurePassword);
+$("regenerate-password").addEventListener("click", generateSecurePassword);
+$("password-length").addEventListener("input", () => {
+  $("password-length-value").textContent = $("password-length").value + " caracteres";
 });
+
 $("entry-form").addEventListener("submit", async event => {
   event.preventDefault();
   const item = {
