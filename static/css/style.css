@@ -84,3 +84,22 @@ input::placeholder,textarea::placeholder{color:#666d76}
 footer{text-align:center;color:#686e76;font-size:10px;letter-spacing:1px;padding:20px 0 5px}
 footer span{color:#c4c9cf}
 @media(max-width:480px){.shell{padding:19px 17px}.view{padding:38px 0}.profile-card{padding:17px}.secure-label{font-size:9px}.vault-heading h2{font-size:27px}.entry-actions button{padding:7px}.modal-card{padding:18px}}
+
+
+/* Secure password generator */
+.generator-panel{margin-top:13px;padding:15px;background:#0d0f11;border:1px solid var(--line);border-radius:11px}
+.generator-title,.length-control,.generator-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.generator-title strong{font-size:12px;color:var(--text)}
+.generator-title span{font-size:8px;letter-spacing:1px;color:var(--muted)}
+.length-control{margin:14px 0 7px}
+.length-control label{margin:0!important}
+.length-control output{font-size:11px;color:var(--soft)}
+.generator-panel input[type="range"]{padding:0;accent-color:#c5c9ce;cursor:pointer}
+.generator-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.generator-options label{display:flex;align-items:center;gap:7px;margin:0!important;font-size:11px!important;color:var(--soft)!important}
+.generator-options input[type="checkbox"]{width:15px;height:15px;margin:0;accent-color:#c5c9ce}
+.generator-options .wide-option{grid-column:1/-1}
+.generator-footer{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
+.generator-footer span{font-size:10px;color:#b9c1ba}
+.generator-footer button{padding:8px 10px}
+@media(max-width:380px){.generator-options{grid-template-columns:1fr}.generator-options .wide-option{grid-column:auto}.generator-title span{font-size:7px}}
