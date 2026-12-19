@@ -10,7 +10,7 @@ KEYLOCK is a private, two-profile password vault prototype built with Flask and 
 - Use a unique, strong passphrase (12+ characters). A six-digit PIN alone is not safe for encrypting a vault and is intentionally not used as the encryption secret.
 
 ## Important
-This is an initial prototype, not a professionally audited password manager. Do not store your real passwords until the implementation has been reviewed and tested. Use HTTPS in deployment. Back up your recovery/passphrase information securely; there is no password reset that can recover encrypted data.
+This is an initial prototype, not a professionally audited password manager. The vault write API does not yet authenticate users, so anyone who can reach the server may overwrite a profile's encrypted vault. Do not deploy it publicly for real passwords or store real credentials until authentication, rate limiting, backup/recovery, and security testing have been implemented. Use HTTPS in any deployment. Back up your recovery/passphrase information securely; there is no password reset that can recover encrypted data.
 
 ## Run locally
 ```bash
