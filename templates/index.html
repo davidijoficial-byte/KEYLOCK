@@ -67,7 +67,21 @@
         <div class="modal-head"><div><div class="eyebrow">NUEVO ELEMENTO</div><h2>Guardar acceso</h2></div><button type="button" class="close-button" id="close-modal">×</button></div>
         <label for="entry-title">Nombre</label><input id="entry-title" required maxlength="80" placeholder="Ej. Correo personal">
         <label for="entry-username">Usuario o correo</label><input id="entry-username" maxlength="160" placeholder="usuario@ejemplo.com">
-        <label for="entry-password">Contraseña</label><div class="password-row"><input id="entry-password" type="password" required maxlength="500"><button type="button" id="generate-password" class="ghost-button">Generar</button></div>
+        <label for="entry-password">Contraseña</label>
+        <div class="password-row"><input id="entry-password" type="password" required maxlength="500" autocomplete="new-password"><button type="button" id="generate-password" class="ghost-button">Generar</button></div>
+        <div class="generator-panel">
+          <div class="generator-title"><strong>Generador seguro</strong><span>CRIPTografía del dispositivo</span></div>
+          <div class="length-control"><label for="password-length">Longitud</label><output id="password-length-value">32 caracteres</output></div>
+          <input id="password-length" type="range" min="16" max="64" value="32" step="1">
+          <div class="generator-options">
+            <label><input id="use-uppercase" type="checkbox" checked> Mayúsculas</label>
+            <label><input id="use-lowercase" type="checkbox" checked> Minúsculas</label>
+            <label><input id="use-numbers" type="checkbox" checked> Números</label>
+            <label><input id="use-symbols" type="checkbox" checked> Símbolos</label>
+            <label class="wide-option"><input id="avoid-ambiguous" type="checkbox" checked> Evitar caracteres confusos (O, 0, I, l)</label>
+          </div>
+          <div class="generator-footer"><span id="password-strength">32 caracteres · Muy robusta</span><button type="button" id="regenerate-password" class="ghost-button">↻ Regenerar</button></div>
+        </div>
         <label for="entry-url">Página web</label><input id="entry-url" type="url" maxlength="500" placeholder="https://…">
         <label for="entry-notes">Notas</label><textarea id="entry-notes" rows="3" maxlength="2000" placeholder="Información adicional…"></textarea>
         <button class="primary-button" type="submit">Guardar cifrado <span>→</span></button>
